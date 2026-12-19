@@ -13,7 +13,8 @@
     basico:  'Hola, quiero información del Plan Básico de landing para mi negocio.',
     pro:     'Hola, quiero información del Plan Pro de landing + contenido inicial.',
     premium: 'Hola, quiero cotizar el Plan Premium con landing, contenido y automatización.',
-    demo:    'Hola, vi las demos de Dos Nodos y quiero una landing similar para mi negocio.'
+    demo:    'Hola, vi las demos de Dos Nodos y quiero una landing similar para mi negocio.',
+    suscripcion: 'Hola, quiero información de la landing por suscripción mensual.'
   };
 
   /* ---------- dataLayer ---------- */
@@ -421,7 +422,9 @@
       const duration = 1400;
       const start = performance.now();
       function step(now) {
-        const t = Math.min(1, (now - start) / duration);
+        // El timestamp de requestAnimationFrame puede ser anterior a `start`:
+        // sin el piso en 0 el contador arrancaba en números negativos.
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
         const eased = 1 - Math.pow(1 - t, 4); // ease-out-quart
         const value = Math.round(target * eased);
         el.textContent = value + suffix;
